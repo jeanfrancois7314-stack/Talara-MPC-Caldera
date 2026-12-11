@@ -1,0 +1,8 @@
+>>> 07_verifica_bloques
+escalon de presion PID desc.   max|y_bloques - y_run_sim| = 1.78e-15
+escalon de presion PID+desac.  max|y_bloques - y_run_sim| = 3.55e-15
+escalon de presion MPC         max|y_bloques - y_run_sim| = 1.78e-15
+escalon de carga   PID desc.   max|y_bloques - y_run_sim| = 3.55e-15
+escalon de carga   PID+desac.  max|y_bloques - y_run_sim| = 1.78e-15
+escalon de carga   MPC         max|y_bloques - y_run_sim| = 4.44e-15
+<<< 07_verifica_bloques terminado en 18.0 s

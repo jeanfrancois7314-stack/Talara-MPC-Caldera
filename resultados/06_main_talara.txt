@@ -1,0 +1,59 @@
+>>> 06_main_talara
+
+== Caldera tipo Talara (escalada a 150 t/h, 8.0 MPa) ==
+Equilibrio: V_wt=19.91 m3  alpha_r=0.0500  V_sd=1.894 m3
+            qf=41.67 kg/s   Q=73.64 MW   qs=41.67 kg/s
+
+Polos del proceso (4 estados) [1/s]:
+   -0.0833   -0.3349    0.0005    0.0000
+
+  -> un integrador puro (nivel), un polo casi-integrador (presion) apenas
+     inestable (+4.9e-04 1/s, tau = 2027 s) y dos estables (-1/Td, circulacion).
+     El paper habla de doble polo en el origen; aqui el 2do se desplaza un
+     poco porque h_s depende de p con qs fijo (efecto despreciable a Ts=5 s).
+
+RGA de la ganancia de velocidad K = lim s*G(s):
+    0.9970    0.0030
+    0.0030    0.9970
+
+lambda_11(jw): w=0.001: 1.00+0.01i  w=0.01: 0.98+0.08i  w=0.0289: 0.89+0.17i  w=0.1: 0.71+0.19i  w=0.289: 0.64+0.25i  
+  -> par (qf->nivel, Q->presion) correcto; acoplamiento moderado.
+
+Desacoplador D = [1 -0.361; 0.236 1]
+Sintonizando PI (descentralizado)...
+Sintonizando PI (con desacoplador)...
+  PID desc.: Kc=[63.4 kg/s/m, 74.9 MW/MPa]  Ti=[300, 131] s  Ms=1.79
+  PID +D   : Kc=[66.1 kg/s/m, 72.9 MW/MPa]  Ti=[252, 150] s  Ms=1.76
+  MPC: P=40, M=8, Ts=5 s, restricciones de rango y velocidad
+
+================ RESULTADOS (planta no lineal) ================
+
+-- Escalon de referencia de nivel +0.05 m --
+Controlador            |    IAE_l   emax_l    tset_l     os_l% |    IAE_p   emax_p    tset_p     os_p%
+PID descentralizado    |     9.99   0.0523       110      29.9 |    1.813   0.0140         0       NaN
+PID + desacoplador     |     9.76   0.0537       105      34.4 |    0.342   0.0035         0       NaN
+MPC                    |     3.78   0.0554        75       0.2 |    1.800   0.0304         0       NaN
+
+-- Escalon de referencia de presion +0.10 MPa --
+Controlador            |    IAE_l   emax_l    tset_l     os_l% |    IAE_p   emax_p    tset_p     os_p%
+PID descentralizado    |     1.97   0.0180         0       NaN |    4.475   0.1000        30      24.9
+PID + desacoplador     |     2.26   0.0226        65       NaN |    4.013   0.1000        30      23.8
+MPC                    |     0.63   0.0139         0       NaN |    3.519   0.1000        35       0.0
+
+-- Escalon de carga +10 % de vapor --
+Controlador            |    IAE_l   emax_l    tset_l     os_l% |    IAE_p   emax_p    tset_p     os_p%
+PID descentralizado    |     4.96   0.0398       110       NaN |    6.808   0.1127        65       NaN
+PID + desacoplador     |     7.67   0.0507       130       NaN |    6.093   0.1036        60       NaN
+MPC                    |     2.32   0.0324        95       NaN |    6.286   0.1118        70       NaN
+
+-- Caida de carga -30 % (fuerte no linealidad) --
+Controlador            |    IAE_l   emax_l    tset_l     os_l% |    IAE_p   emax_p    tset_p     os_p%
+PID descentralizado    |    19.24   0.0948       335       NaN |  120.170   0.8389       340       NaN
+PID + desacoplador     |    50.64   0.2761       380       NaN |   85.653   0.6496       290       NaN
+MPC                    |    21.29   0.1477       235       NaN |   93.863   0.7410       205       NaN
+
+(l = nivel [m], p = presion [MPa]; IAE en m*s y MPa*s; tset en s con banda
+ +-0.02 m y +-0.05 MPa; os = sobrepaso respecto al escalon de referencia)
+
+Resultados guardados en resultados_talara.mat
+<<< 06_main_talara terminado en 36.4 s

@@ -1,0 +1,49 @@
+Preparando variables y modelo (la primera vez disena los controladores)...
+inicializar_talara: disenando controladores (una sola vez)...
+Modelo talara_sim_ord.slx creado.
+Revision del cableado: 140 bloques, 0 puertos sueltos.
+
+== PARTE 1: Escalon de presion +0.10 MPa ==
+Controlador            |    IAE_l    IAE_p    os_l%    os_p% | max|dy| vs codigo
+PI descentralizado     |    1.973    4.475      NaN     24.9 |     3.55e-15
+PI + desacoplador      |    2.260    4.013      NaN     23.8 |     3.55e-15
+MPC lineal             |    0.630    3.519      NaN      0.0 |     3.55e-15
+NMPC                   |    0.649    3.524      NaN      0.0 |     3.27e-12
+
+== PARTE 1: Carga +10 % ==
+Controlador            |    IAE_l    IAE_p    os_l%    os_p% | max|dy| vs codigo
+PI descentralizado     |    4.999    6.888      NaN      NaN |     1.41e-03
+PI + desacoplador      |    7.728    6.158      NaN      NaN |     1.41e-03
+MPC lineal             |    2.354    6.352      NaN      NaN |     1.41e-03
+NMPC                   |    2.331    6.424      NaN      NaN |     1.41e-03
+
+== PARTE 2: NMPC adaptativo, calor -15 % en t = 300 s ==
+J total = 3709   por ventanas (nivel, calor baja, carga, presion): 430 2698 450 130
+Referencia (log de MATLAB, adaptativo.txt, caso A): J = 3844  ->  430  2841  443  130
+eta estimado al final = 0.850 (real 0.85)   tiempo de simulacion = 63.8 s
+
+Listo. Resultados en <carpeta>\resultados_simulink_ordenado
+Preparando variables y modelo (la primera vez disena los controladores)...
+Modelo talara_sim_ord.slx creado.
+Revision del cableado: 140 bloques, 0 puertos sueltos.
+
+== PARTE 1: Escalon de presion +0.10 MPa ==
+Controlador            |    IAE_l    IAE_p    os_l%    os_p% | max|dy| vs codigo
+PI descentralizado     |    1.973    4.475      NaN     24.9 |     3.55e-15
+PI + desacoplador      |    2.260    4.013      NaN     23.8 |     3.55e-15
+MPC lineal             |    0.630    3.519      NaN      0.0 |     3.55e-15
+NMPC                   |    0.649    3.524      NaN      0.0 |     3.27e-12
+
+== PARTE 1: Carga +10 % ==
+Controlador            |    IAE_l    IAE_p    os_l%    os_p% | max|dy| vs codigo
+PI descentralizado     |    4.999    6.888      NaN      NaN |     1.41e-03
+PI + desacoplador      |    7.728    6.158      NaN      NaN |     1.41e-03
+MPC lineal             |    2.354    6.352      NaN      NaN |     1.41e-03
+NMPC                   |    2.331    6.424      NaN      NaN |     1.41e-03
+
+== PARTE 2: NMPC adaptativo, calor -15 % en t = 300 s ==
+J total = 3709   por ventanas (nivel, calor baja, carga, presion): 430 2698 450 130
+Referencia (log de MATLAB, adaptativo.txt, caso A): J = 3844  ->  430  2841  443  130
+eta estimado al final = 0.850 (real 0.85)   tiempo de simulacion = 59.5 s
+
+Listo. Resultados en <carpeta>\resultados_simulink_ordenado

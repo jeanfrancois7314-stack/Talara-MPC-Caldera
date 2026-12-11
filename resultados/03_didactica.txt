@@ -1,0 +1,8 @@
+>>> 03_didactica
+Fig 3: IAE de nivel con vapor medido = 2.322 ; sin medir = 90.639
+Fig 5: IAE de nivel planta=modelo 3.775 ; planta distinta 4.748
+Fig 6: cero de fase no minima entre 0.0620 y 0.0647 rad/s (45-115 % de carga)
+
+=== LISTO. Figuras en pantalla y guardadas en: <carpeta>\talara_matlab\resultados\didactica
+=== Envia: <carpeta>\talara_matlab\resultados_didactica.zip
+<<< 03_didactica terminado en 49.3 s

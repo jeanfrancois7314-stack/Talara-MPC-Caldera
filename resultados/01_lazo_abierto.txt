@@ -1,0 +1,9 @@
+>>> 01_lazo_abierto
+Polos del proceso (4 estados) [1/s]:
+   -0.0833   -0.3349    0.0005    0.0000
+
+Ceros de G11 qf->nivel: -1.895+0i  0.06198+0i  0.0004952+0i  
+Ceros de G12 Q->nivel: 0.4061+0i  0.0009525+0i  5.237e-16+0i  
+Ceros de G21 qf->presion: -0.08333+0i  -0.3349+0i  -1.525e-17+0i  
+Ceros de G22 Q->presion: -0.08333+0i  -0.3349+0i  7.204e-20+0i  
+<<< 01_lazo_abierto terminado en 11.8 s

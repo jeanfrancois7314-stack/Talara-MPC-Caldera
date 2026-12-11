@@ -1,0 +1,29 @@
+
+===== A) El poder calorifico baja 15 % de golpe en t = 300 s =====
+Controlador                      |   J total |     nivel  calor baja     carga   presion
+MPC lineal (pert. de SALIDA)     |     91716 |       430        9439     57619     24228
+MPC lineal (pert. de ENTRADA)    |      7504 |       430        4939      2002       133
+NMPC nominal (sin adaptar)       |    226084 |       430       11629     97934    116090
+ADAPTATIVO (estima etaQ)         |      3844 |       430        2841       443       130
+ORACULO (conoce etaQ)            |      2995 |       430        1988       447       130
+   etaQ estimado: t=300 -> 1.000 | t=400 -> 0.850 | final -> 0.850   (real despues de 300 s: 0.850)
+
+===== B) Sin cambio (etaQ = 1): el adaptativo no debe empeorar =====
+Controlador                      |   J total |     nivel  calor baja     carga   presion
+MPC lineal (pert. de SALIDA)     |       897 |       430           0       342       124
+MPC lineal (pert. de ENTRADA)    |       898 |       430           0       343       124
+ADAPTATIVO (estima etaQ)         |       894 |       430           0       339       124
+
+===== C) El poder calorifico se degrada en rampa (1.0 -> 0.85 entre 300 y 900 s) =====
+Controlador                      |   J total |     nivel  calor baja     carga   presion
+MPC lineal (pert. de SALIDA)     |     56943 |       430         125     15338     41049
+MPC lineal (pert. de ENTRADA)    |      3660 |       430          79      2606       545
+ADAPTATIVO (estima etaQ)         |      1049 |       430           4       485       130
+ORACULO (conoce etaQ)            |      1014 |       430           1       453       130
+   etaQ estimado vs real:  t=300: 1.000 (real 1.000)   t=600: 0.927 (real 0.925)   t=900: 0.852 (real 0.850)   t=1200: 0.850 (real 0.850)   
+
+===== D) Identificabilidad de los otros parametros (planta con UN parametro mal) =====
+Caso                       | Control    | J nominal J oraculo  J adapt. | theta final estimado
+Td real = 1.2 x nominal    | NMPC       |      1114      1026      1102 | [1.002 1 1 1]
+Ad real = 0.8 x nominal    | NMPC       |      1221       924       967 | [1 0.988 1 1]
+tauQ real = 1.5 x nominal  | NMPC       |      1061      1059      1061 | [1 1 1 1]

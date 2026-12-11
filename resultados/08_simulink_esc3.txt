@@ -1,0 +1,20 @@
+>>> 08_simulink_esc3
+Disenando controladores (Ts = 5 s)...
+
+== Carga +10 % ==
+Controlador            |    IAE_l    IAE_p    os_l%    os_p% | max|dy| vs codigo
+PID descentralizado    |    4.999    6.888      NaN      NaN |   1.41e-03
+PID + desacoplador     |    7.728    6.158      NaN      NaN |   1.41e-03
+MPC                    |    2.354    6.352      NaN      NaN |   1.41e-03
+
+ans = 
+
+  1×3 <a href="matlab:helpPopup('struct')" style="font-weight:bold">struct</a> array with fields:
+
+    t
+    y
+    u
+    r
+    nombre
+
+<<< 08_simulink_esc3 terminado en 35.7 s

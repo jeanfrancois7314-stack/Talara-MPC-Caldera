@@ -1,0 +1,5 @@
+>>> 02_validacion_paper
+Equilibrio P16-G16 (supuesto): Q = 84.5 MW, qs = 48.0 kg/s, alpha_r = 0.0500, qdc = 1198 kg/s
+Combustible +10 MW: nivel max 0.30 cm (t=5 s), luego min -1.30 cm (t=51 s), nivel a 200 s = -0.11 cm
+Vapor +10 kg/s: nivel max 5.17 cm (t=17 s), luego min 0.67 cm (t=80 s), nivel a 200 s = -8.51 cm
+<<< 02_validacion_paper terminado en 2.2 s

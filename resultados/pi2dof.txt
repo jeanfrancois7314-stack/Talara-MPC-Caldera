@@ -1,0 +1,27 @@
+
+== PI con ponderacion de consigna b (Kc, Ki de design_pid) vs MPC lineal ==
+esc Controlador  b     |    IAE_l    IAE_p |    os_l%    os_p% |   tset_l   tset_p |         J
+1   PI desc.     1.00  |    9.994    1.813 |     29.9      NaN |      110        0 |       660
+1   PI desc.     0.70  |    7.837    1.294 |      9.4      NaN |      135        0 |       625
+1   PI desc.     0.50  |    8.200    1.031 |      2.1      NaN |      165        0 |       715
+1   PI desc.     0.25  |   11.327    0.776 |      0.2      NaN |      230        0 |       967
+1   PI desc.     0.00  |   15.055    0.691 |      0.2      NaN |      315        0 |      1366
+1   PI+desac.    1.00  |    9.758    0.342 |     34.4      NaN |      105        0 |       676
+1   PI+desac.    0.70  |    7.868    0.257 |     13.9      NaN |      125        0 |       620
+1   PI+desac.    0.50  |    7.910    0.200 |      5.8      NaN |      150        0 |       682
+1   PI+desac.    0.25  |    9.966    0.124 |      1.8      NaN |      205        0 |       884
+1   PI+desac.    0.00  |   13.010    0.087 |      1.4      NaN |      270        0 |      1218
+1   MPC lineal   -     |    3.775    1.800 |      0.2      NaN |       75        0 |       430
+2   PI desc.     1.00  |    1.973    4.475 |      NaN     24.9 |        0       30 |       153
+2   PI desc.     0.70  |    1.523    5.304 |      NaN      0.0 |        0       35 |       138
+2   PI desc.     0.50  |    1.277    7.448 |      NaN      0.0 |        0       40 |       157
+2   PI desc.     0.25  |    1.018   10.232 |      NaN      0.0 |        0       60 |       214
+2   PI desc.     0.00  |    0.942   13.011 |      NaN      0.0 |        0       95 |       312
+2   PI+desac.    1.00  |    2.260    4.013 |      NaN     23.8 |       65       30 |       154
+2   PI+desac.    0.70  |    1.700    5.843 |      NaN      0.0 |        0       30 |       139
+2   PI+desac.    0.50  |    1.365    8.375 |      NaN      0.0 |        0       40 |       163
+2   PI+desac.    0.25  |    1.062   11.631 |      NaN      0.0 |        0       60 |       232
+2   PI+desac.    0.00  |    1.009   14.881 |      NaN      0.0 |        0      105 |       346
+2   MPC lineal   -     |    0.630    3.519 |      NaN      0.0 |        0       35 |       121
+
+(El caso b = 1 debe reproducir el PI original: esc 1 -> IAE_l 9.99 e IAE_p 1.813.)

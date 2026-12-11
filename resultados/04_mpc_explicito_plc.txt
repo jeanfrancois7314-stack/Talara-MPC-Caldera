@@ -1,0 +1,34 @@
+>>> 04_mpc_explicito_plc
+
+== MPC explicito vs MPC con QP (planta no lineal) ==
+esc  Controlador        |    IAE_l    IAE_p    ISE_l    os_l%   tset_l | max|dy|[m,MPa] max|du|[kg/s,MW]
+1    MPC con QP (ref.)  |    3.775    1.800   0.1658      0.2       75 |     0.00e+00     0.00e+00
+1    Explicito double   |    3.775    1.774   0.1660      0.2       75 |     7.14e-04     1.22e-01
+1    Explicito single   |    3.775    1.774   0.1660      0.2       75 |     7.14e-04     1.22e-01
+2    MPC con QP (ref.)  |    0.630    3.519   0.0060      NaN        0 |     0.00e+00     0.00e+00
+2    Explicito double   |    0.615    3.524   0.0058      NaN        0 |     4.54e-04     2.18e-01
+2    Explicito single   |    0.615    3.524   0.0058      NaN        0 |     4.54e-04     2.18e-01
+3    MPC con QP (ref.)  |    2.322    6.286   0.0550      NaN       95 |     0.00e+00     0.00e+00
+3    Explicito double   |    1.759    6.683   0.0339      NaN       85 |     1.57e-02     3.78e+00
+3    Explicito single   |    1.759    6.683   0.0339      NaN       85 |     1.57e-02     3.78e+00
+4    MPC con QP (ref.)  |   21.295   93.863   2.3015      NaN      235 |     0.00e+00     0.00e+00
+4    Explicito double   |    9.048  117.701   0.4422      NaN      240 |     2.08e-01     1.66e+01
+4    Explicito single   |    9.048  117.701   0.4422      NaN      240 |     2.08e-01     1.66e+01
+
+Tiempo por ciclo en MATLAB: QP = 1623 us ; explicito = 16.4 us
+Constantes de la ley: Kr 2x2, Kx 2x6, Ku 2x2, Kq 2x1 (+ observador 8x8)
+Ganancias:
+Kr =
+   94.5559   -0.0611
+    4.7296   43.2221
+
+Ku =
+    0.3409   -0.0085
+   -0.0191    0.4922
+
+Kq =
+   -0.5536
+   -1.7605
+
+Exportado en: <carpeta>\talara_matlab\resultados\mpc_plc
+<<< 04_mpc_explicito_plc terminado en 26.9 s

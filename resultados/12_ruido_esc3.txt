@@ -1,0 +1,45 @@
+>>> 12_ruido_esc3
+
+== Ruido de medicion: Carga +10 % ==
+  factor 0 listo
+  factor 1 listo
+  factor 2 listo
+  factor 4 listo
+
+x sig  Controlador        | IAE_l (media+-std) IAE_p (media+-std) |  TV_Q[MW]     TV_qf
+0.0    PI desc.           |    4.960 +- 0.000    6.808 +- 0.000 |     25.00     10.55
+0.0    PI+desac.          |    7.665 +- 0.000    6.093 +- 0.000 |     22.72     17.12
+0.0    MPC lineal         |    2.322 +- 0.000    6.286 +- 0.000 |     21.31     11.45
+0.0    MPC lin (Rn=s^2)   |    2.322 +- 0.000    6.286 +- 0.000 |     21.31     11.45
+0.0    NMPC-B             |    2.301 +- 0.000    6.367 +- 0.000 |     21.36     11.01
+0.0    NMPC-B (Rn=s^2)    |    2.301 +- 0.000    6.367 +- 0.000 |     21.36     11.01
+1.0    PI desc.           |    5.130 +- 0.218    8.545 +- 1.176 |    124.61     89.85
+1.0    PI+desac.          |    8.403 +- 0.736    7.823 +- 0.988 |    121.31    107.35
+1.0    MPC lineal         |    3.513 +- 0.179    8.308 +- 0.509 |     75.11    108.45
+1.0    MPC lin (Rn=s^2)   |    3.508 +- 0.168    8.301 +- 0.471 |     68.39     96.17
+1.0    NMPC-B             |    3.465 +- 0.181    8.409 +- 0.535 |     75.39    108.30
+1.0    NMPC-B (Rn=s^2)    |    3.457 +- 0.173    8.402 +- 0.497 |     68.61     96.04
+2.0    PI desc.           |    5.782 +- 0.622   11.807 +- 1.814 |    213.50    173.23
+2.0    PI+desac.          |    8.810 +- 0.771   10.697 +- 1.492 |    211.47    202.87
+2.0    MPC lineal         |    4.726 +- 0.367   10.298 +- 1.040 |    129.40    206.29
+2.0    MPC lin (Rn=s^2)   |    4.681 +- 0.304   10.234 +- 0.896 |     95.44    146.02
+2.0    NMPC-B             |    4.666 +- 0.359   10.422 +- 1.106 |    129.98    206.34
+2.0    NMPC-B (Rn=s^2)    |    4.622 +- 0.308   10.353 +- 0.952 |     95.78    146.17
+4.0    PI desc.           |    8.143 +- 1.554   19.166 +- 3.455 |    297.89    308.15
+4.0    PI+desac.          |   10.486 +- 0.940   17.283 +- 2.286 |    296.75    342.12
+4.0    MPC lineal         |    7.316 +- 0.564   15.235 +- 2.053 |    223.36    347.15
+4.0    MPC lin (Rn=s^2)   |    6.811 +- 0.582   13.660 +- 1.794 |    121.07    197.91
+4.0    NMPC-B             |    7.224 +- 0.555   15.412 +- 2.083 |    223.82    346.88
+4.0    NMPC-B (Rn=s^2)    |    6.740 +- 0.577   13.808 +- 1.902 |    121.56    198.22
+
+== Sesgo y deriva de sensor (carga constante, referencia fija) ==
+sesgo nivel +2 cm (t>=300 s)   PI desc.     | error verdadero final: nivel -0.0200 m, presion +0.0000 MPa | max|nivel| 0.0261 m
+sesgo nivel +2 cm (t>=300 s)   MPC lineal   | error verdadero final: nivel -0.0200 m, presion -0.0000 MPa | max|nivel| 0.0200 m
+sesgo nivel +2 cm (t>=300 s)   NMPC-B       | error verdadero final: nivel -0.0200 m, presion -0.0000 MPa | max|nivel| 0.0200 m
+deriva nivel +2 cm/10 min      PI desc.     | error verdadero final: nivel -0.0398 m, presion -0.0000 MPa | max|nivel| 0.0398 m
+deriva nivel +2 cm/10 min      MPC lineal   | error verdadero final: nivel -0.0375 m, presion +0.0012 MPa | max|nivel| 0.0375 m
+deriva nivel +2 cm/10 min      NMPC-B       | error verdadero final: nivel -0.0375 m, presion +0.0012 MPa | max|nivel| 0.0375 m
+sesgo presion +0.05 MPa        PI desc.     | error verdadero final: nivel -0.0000 m, presion -0.0500 MPa | max|nivel| 0.0098 m
+sesgo presion +0.05 MPa        MPC lineal   | error verdadero final: nivel -0.0002 m, presion -0.0508 MPa | max|nivel| 0.0073 m
+sesgo presion +0.05 MPa        NMPC-B       | error verdadero final: nivel -0.0002 m, presion -0.0508 MPa | max|nivel| 0.0074 m
+<<< 12_ruido_esc3 terminado en 841.9 s
